@@ -7,7 +7,7 @@ const getStudentCourses = async (studentId) => {
   console.log(result);
 };
 
-getStudentCourses(14);
+// getStudentCourses(14);
 // [
 //   {
 //     studentId: 14,
@@ -26,5 +26,57 @@ getStudentCourses(14);
 //     courseId: 8,
 //     enrolledAt: 2026-02-09T09:37:18.665Z,
 //     grade: null
+//   }
+// ]
+
+const getStudentCourses_Using_Include = async (studentId) => {
+  const result = await prisma.enrollment.findMany({
+    where: { studentId },
+    include: { course: true },
+  });
+
+  console.log(result);
+};
+
+getStudentCourses_Using_Include(14);
+// [
+//   {
+//     studentId: 14,
+//     courseId: 4,
+//     enrolledAt: 2026-02-09T09:37:18.665Z,
+//     grade: null,
+//     course: {
+//       id: 4,
+//       title: 'Java',
+//       code: 'CS114',
+//       description: 'I Love Java',
+//       credits: 3
+//     }
+//   },
+//   {
+//     studentId: 14,
+//     courseId: 6,
+//     enrolledAt: 2026-02-09T09:37:18.665Z,
+//     grade: null,
+//     course: {
+//       id: 6,
+//       title: 'C++',
+//       code: 'CS112',
+//       description: 'I Love C++',
+//       credits: 3
+//     }
+//   },
+//   {
+//     studentId: 14,
+//     courseId: 8,
+//     enrolledAt: 2026-02-09T09:37:18.665Z,
+//     grade: null,
+//     course: {
+//       id: 8,
+//       title: 'Go',
+//       code: 'CS115',
+//       description: 'I Love Go',
+//       credits: 3
+//     }
 //   }
 // ]
