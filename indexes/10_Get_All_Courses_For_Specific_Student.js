@@ -7,7 +7,7 @@ const getStudentCourses = async (studentId) => {
   console.log(result);
 };
 
-// getStudentCourses(14);
+getStudentCourses(14);
 // [
 //   {
 //     studentId: 14,
@@ -38,7 +38,7 @@ const getStudentCourses_Using_Include = async (studentId) => {
   console.log(result);
 };
 
-// getStudentCourses_Using_Include(14);
+getStudentCourses_Using_Include(14);
 // [
 //   {
 //     studentId: 14,
