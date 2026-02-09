@@ -16,3 +16,43 @@ getOneCourseById(3);
 //   description: 'I Love Python',
 //   credits: 3
 // }
+
+const getOneCourseById_With_Student_Roster = async (id) => {
+  const result = await prisma.course.findUnique({
+    where: { id },
+    include: {
+      students: {
+        include: {
+          student: true, // Fetch the student details from the join table
+        },
+      },
+    },
+  });
+
+  console.log(result);
+};
+
+getOneCourseById_With_Student_Roster(3);
+// {
+//   id: 3,
+//   title: 'Python',
+//   code: 'CS111',
+//   description: 'I Love Python',
+//   credits: 3,
+//   students: [
+//     {
+//       studentId: 15,
+//       courseId: 3,
+//       enrolledAt: 2026-02-09T09:37:18.665Z,
+//       grade: null,
+//       student: [Object]
+//     },
+//     {
+//       studentId: 16,
+//       courseId: 3,
+//       enrolledAt: 2026-02-09T09:37:18.665Z,
+//       grade: null,
+//       student: [Object]
+//     }
+//   ]
+// }
