@@ -1,0 +1,23 @@
+{
+  "name": "eduregistry-simple",
+  "version": "1.0.0",
+  "description": "A student and course management with out API using Node.js, Express, and MariaDB. This just for learn how prisma works",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.4",
+  },
+  "devDependencies": {
+    "@prisma/client": "^6.19.2",
+    "nodemon": "^3.1.11",
+    "prisma": "^6.19.2"
+  }
+}
