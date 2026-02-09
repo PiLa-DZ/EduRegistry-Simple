@@ -7,3 +7,35 @@ generator client {
   provider = "prisma-client-js"
 }
 
+model Student {
+  id        Int          @id @default(autoincrement())
+  email     String       @unique
+  firstName String
+  lastName  String
+  createdAt DateTime     @default(now())
+  
+  // Relation to the join table
+  courses   Enrollment[]
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  title       String
+  code        String       @unique // e.g., CS101
+  description String?
+  credits     Int          @default(3)
+  
+  // Relation to the join table
+  students    Enrollment[]
+}
+
+model Enrollment {
+  student   Student  @relation(fields: [studentId], references: [id])
+  studentId Int
+  course    Course   @relation(fields: [courseId], references: [id])
+  courseId  Int
+  enrolledAt DateTime @default(now())
+  grade     String?  // Optional: to track student performance
+
+  @@id([studentId, courseId]) // Composite primary key
+}
