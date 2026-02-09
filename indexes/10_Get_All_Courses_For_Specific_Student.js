@@ -38,7 +38,7 @@ const getStudentCourses_Using_Include = async (studentId) => {
   console.log(result);
 };
 
-getStudentCourses_Using_Include(14);
+// getStudentCourses_Using_Include(14);
 // [
 //   {
 //     studentId: 14,
@@ -79,4 +79,26 @@ getStudentCourses_Using_Include(14);
 //       credits: 3
 //     }
 //   }
+// ]
+
+const getStudentCourses_Using_Include_And_Map = async (studentId) => {
+  const result = await prisma.enrollment.findMany({
+    where: { studentId },
+    include: { course: true },
+  });
+
+  const mapCourses = result.map((e) => ({
+    title: e.course.title,
+    description: e.course.description,
+    code: e.course.code,
+  }));
+
+  console.log(mapCourses);
+};
+
+getStudentCourses_Using_Include_And_Map(14);
+// [
+//   { title: 'Java', description: 'I Love Java', code: 'CS114' },
+//   { title: 'C++', description: 'I Love C++', code: 'CS112' },
+//   { title: 'Go', description: 'I Love Go', code: 'CS115' }
 // ]
